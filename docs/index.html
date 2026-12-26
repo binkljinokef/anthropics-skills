@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>anthropics-skills — Agent Skills collection following the SKILL.md spec</title>
+<meta name="description" content="anthropics-skills is an Agent Skills collection following the SKILL.md specification: every skill is a folder with SKILL.md, front-matter for name, description and when-to-use, ready to drop into any agent harness.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://binkljinokef.github.io/anthropics-skills/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="anthropics-skills">
+<meta property="og:title" content="anthropics-skills — Agent Skills collection for SKILL.md">
+<meta property="og:description" content="Every skill is a folder with SKILL.md. Front-matter for name, description, when-to-use. Composable into any agent harness.">
+<meta property="og:url" content="https://binkljinokef.github.io/anthropics-skills/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="anthropics-skills — SKILL.md collection">
+<meta name="twitter:description" content="A composable Agent Skills collection that follows the SKILL.md specification.">
+<meta name="theme-color" content="#e4dfff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"anthropics-skills","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","description":"anthropics-skills is a collection of Agent Skills following the SKILL.md specification, each skill a folder with a SKILL.md and front-matter for name, description and when-to-use.","keywords":"anthropics-skills, Agent Skills, SKILL.md, skill collection, agent harness, composable skills, SKILL.md spec","url":"https://binkljinokef.github.io/anthropics-skills/","softwareVersion":"v1.0.0","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+:root{
+  --bg:#e4dfff; --card:#f7f4ff; --ink:#111111; --yellow:#ffe14d; --pink:#ff5ca8; --cyan:#5ce1e6;
+  --muted:#4a4560;
+  --sans:'Space Grotesk',system-ui,-apple-system,Segoe UI,sans-serif;
+  --display:'Archivo Black',Impact,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;
+  background-image:radial-gradient(rgba(17,17,17,.16) 1px,transparent 1px);background-size:22px 22px;}
+a{color:inherit}
+.corner{position:fixed;top:12px;right:14px;z-index:1000;display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end;max-width:70vw}
+.corner .pill{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;color:#fff;font-size:11px;font-weight:700;text-decoration:none;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.corner .grp{background:#26A5E4}
+.corner .chn{background:#0ea5e9}
+.corner .icon{width:34px;height:34px;display:grid;place-items:center;border-radius:8px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;padding:0;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
+.corner .icon:hover{background:var(--yellow);transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
+header.bar{max-width:1180px;margin:16px auto 0;padding:0 22px;padding-right:400px}
+@media(max-width:900px){header.bar{padding-right:22px;padding-top:64px}}
+.barin{display:flex;align-items:center;gap:18px;background:#fff;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:10px 16px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:15px;letter-spacing:-.02em;text-decoration:none;background:var(--yellow);border:2px solid var(--ink);padding:3px 9px}
+.nav{display:flex;gap:16px;margin-left:auto;font-family:var(--mono);font-size:11.5px;font-weight:500}
+.nav a{text-decoration:none;border-bottom:2px solid transparent}
+.nav a:hover{border-color:var(--ink)}
+main{max-width:1180px;margin:0 auto;padding:0 22px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center;padding:56px 0 58px}
+@media(max-width:940px){.hero{grid-template-columns:1fr;gap:30px}}
+.badge{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:var(--cyan);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:5px 11px;transform:rotate(-1.2deg)}
+h1{font-family:var(--display);font-size:clamp(34px,4.9vw,60px);line-height:1.02;letter-spacing:-.03em;margin:20px 0 14px;font-weight:400}
+h1 .kw{background:var(--yellow);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:0 8px;display:inline-block;line-height:1.12;font-size:.86em}
+.sub{color:var(--muted);font-size:17px;max-width:56ch;margin:0 0 14px;font-weight:500}
+.fire{font-family:var(--mono);font-size:11.5px;color:var(--ink);background:#fff;border:2px dashed var(--ink);padding:6px 10px;display:inline-block;margin:0 0 20px;font-weight:500}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 17px;border-radius:6px;border:2px solid var(--ink);background:#fff;color:var(--ink);font-weight:700;font-size:13px;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+.btn-p{background:var(--pink)}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.term{border:2px solid var(--ink);border-radius:8px;background:var(--ink);overflow:hidden;max-width:560px;box-shadow:6px 6px 0 rgba(17,17,17,.28)}
+.term .bar{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid #3a3a3a;font-family:var(--mono);font-size:10.5px;color:#bdbdbd}
+.copy-btn{background:none;border:1px solid #666;border-radius:4px;color:#fff;font-family:var(--mono);font-size:10px;padding:2px 8px;cursor:pointer}
+.copy-btn:hover{background:var(--yellow);color:var(--ink);border-color:var(--ink)}
+.term pre{margin:0;padding:13px 15px;font-family:var(--mono);font-size:12px;line-height:1.85;color:#f5f2ff;overflow-x:auto}
+.term .p{color:var(--yellow)}
+/* skill file tree */
+.filetree{background:#fff;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);transform:rotate(.8deg)}
+.ft-head{display:flex;align-items:center;gap:8px;padding:9px 13px;border-bottom:2px solid var(--ink);background:var(--yellow);font-family:var(--mono);font-size:11px;font-weight:600}
+.ft-head i{width:9px;height:9px;border-radius:50%;background:var(--ink);display:block}
+.ft-body{padding:14px 16px;font-family:var(--mono);font-size:12px;line-height:1.9}
+.ft-row{display:flex;gap:8px;align-items:baseline;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ft-row .ind{color:#b3aecb}
+.ft-row .dir{color:var(--ink);font-weight:600}
+.ft-row .file{color:#1d4ed8}
+.ft-meta{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px;border-top:2px solid var(--ink);background:#f3efff;font-family:var(--mono);font-size:10px}
+.ft-meta span{border:1.5px solid var(--ink);border-radius:99px;padding:2px 8px;background:#fff}
+section{padding:48px 0;border-top:2px solid var(--ink)}
+.shead{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--bg);padding:3px 9px;margin-bottom:12px}
+h2{font-family:var(--display);font-size:clamp(26px,3.6vw,42px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:400}
+.lead{color:var(--muted);margin:0 0 28px;font-size:15.5px;max-width:66ch;font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+.card{background:var(--card);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:20px 20px 22px;position:relative}
+.card .num{position:absolute;top:-13px;right:14px;background:var(--yellow);border:2px solid var(--ink);font-family:var(--mono);font-weight:600;font-size:11px;padding:1px 8px}
+.card h3{font-family:var(--display);font-size:20px;margin:0 0 6px;font-weight:400;letter-spacing:-.01em}
+.card p{margin:0;color:var(--muted);font-size:14px;font-weight:500}
+.card.c1{background:var(--yellow)}
+.card.c2{background:var(--cyan)}
+.card.c3{background:#fff}
+.card.c4{background:var(--pink)}
+.card.c1 p,.card.c2 p,.card.c4 p{color:var(--ink)}
+/* demo builder */
+.builder{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px}
+@media(max-width:900px){.builder{grid-template-columns:1fr}}
+.panel{background:#fff;border:2px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:18px}
+.panel h3{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 14px;display:flex;justify-content:space-between;gap:10px}
+.field{margin-bottom:13px}
+.field label{display:block;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;border:2px solid var(--ink);border-radius:4px;background:var(--card);padding:9px 10px;font-family:var(--mono);font-size:12px;color:var(--ink);outline:none}
+.field textarea{resize:vertical;min-height:74px;line-height:1.6}
+.field input:focus,.field select:focus,.field textarea:focus{background:#fff;box-shadow:3px 3px 0 var(--yellow)}
+.checks{display:grid;gap:6px;margin-top:6px}
+.check{font-family:var(--mono);font-size:11px;display:flex;gap:7px;align-items:center}
+.check .dot{width:16px;height:16px;border:2px solid var(--ink);display:grid;place-items:center;font-size:10px;font-weight:700;background:#fff}
+.check.ok .dot{background:var(--cyan)}
+.check.bad .dot{background:var(--pink)}
+.preview{background:var(--ink);border:2px solid var(--ink);box-shadow:7px 7px 0 rgba(17,17,17,.28);display:flex;flex-direction:column}
+.preview .pbar{display:flex;justify-content:space-between;align-items:center;padding:9px 13px;border-bottom:1px solid #3a3a3a;font-family:var(--mono);font-size:10.5px;color:#c9c4dc}
+.preview pre{margin:0;padding:15px 16px;font-family:var(--mono);font-size:11.8px;line-height:1.8;color:#f5f2ff;white-space:pre-wrap;word-break:break-word;min-height:330px}
+.preview pre .del{color:#8fd3ff}
+.mini-btn{background:var(--yellow);border:2px solid var(--ink);border-radius:4px;font-family:var(--mono);font-size:10.5px;font-weight:600;padding:5px 10px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.mini-btn:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
+/* faq */
+details{background:#fff;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:14px 17px;margin-bottom:12px}
+details[open]{background:var(--card)}
+details summary{cursor:pointer;font-weight:700;font-size:15px}
+details summary::marker{color:var(--pink)}
+details p{color:var(--muted);font-size:13.5px;margin:9px 0 0;font-weight:500}
+#community{margin:48px 0 0;border:2px solid var(--ink);background:var(--yellow);box-shadow:8px 8px 0 var(--ink);padding:34px 26px;text-align:center}
+#community .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+footer{text-align:center;padding:28px 0 48px;color:var(--ink);font-family:var(--mono);font-size:11px;font-weight:500}
+footer a{color:var(--ink);text-decoration-thickness:2px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:6px;border:2px solid var(--yellow);font-family:var(--mono);font-size:12px;opacity:0;transition:.25s;pointer-events:none;z-index:99999}
+.toast.show{opacity:1}
+@media(max-width:700px){
+  .corner{left:10px;right:10px;max-width:none;gap:6px;justify-content:flex-end}
+  .corner .pill{height:28px;padding:0 9px;font-size:10.5px}
+  .corner .icon{width:30px;height:30px}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero>*{min-width:0}
+  .term{max-width:100%}
+  .nav{flex-wrap:wrap;gap:8px 12px;font-size:11px}
+  .filetree{transform:none}
+  .builder{grid-template-columns:minmax(0,1fr)}
+  .panel,.preview{min-width:0}
+}
+</style>
+</head>
+<body>
+<div class="corner">
+  <a class="pill grp" href="https://t.me/DHSpojia" target="_blank" rel="noopener noreferrer">Group DHSpojia</a>
+  <a class="pill chn" href="https://t.me/YYshentou" target="_blank" rel="noopener noreferrer">Channel YYshentou</a>
+  <a class="icon" href="https://t.me/yyexe" target="_blank" rel="noopener" aria-label="Telegram @yyexe" title="Telegram @yyexe"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg></a>
+  <button type="button" class="icon" data-copy="yyexee" title="Discord: yyexee (click to copy)" aria-label="Discord: yyexee (click to copy)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.87-.6 1.25a18.3 18.3 0 0 0-5.5 0c-.16-.39-.4-.87-.61-1.25a.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .09-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.13l.37-.29a.07.07 0 0 1 .08-.01 14.2 14.2 0 0 0 12.06 0 .07.07 0 0 1 .08.01l.37.29c.05.04.05.11-.01.13-.6.35-1.22.65-1.87.9a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .09.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.67-3.56-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg></button>
+</div>
+
+<header class="bar">
+  <div class="barin">
+    <a class="brand" href="#top">anthropics-skills</a>
+    <nav class="nav"><a href="#what">What it does</a><a href="#demo">SKILL.md builder</a><a href="#faq">FAQ</a><a href="#community">Community</a></nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="border-top:0">
+    <div>
+      <span class="badge">Agent Skills · SKILL.md spec</span>
+      <h1><span class="kw">anthropics-skills</span> — composable skills for any agent harness</h1>
+      <p class="sub">A collection of Agent Skills following the SKILL.md specification. Every skill is a folder with a SKILL.md, front-matter for name, description and when-to-use, and a drop-in shape that works in any harness.</p>
+      <p class="fire">🔥 The strongest anthropics-skills — self-tested · always-latest releases + free beta channel</p>
+      <div class="cta">
+        <a class="btn btn-p" href="#demo">Build a SKILL.md</a>
+        <a class="btn" href="https://github.com/binkljinokef/anthropics-skills" target="_blank" rel="noopener">Source on GitHub</a>
+      </div>
+      <div class="term">
+        <div class="bar"><span>bash — quick start</span><button class="copy-btn" data-copy="git clone https://github.com/binkljinokef/anthropics-skills&#10;cd anthropics-skills&#10;python -m anthropics_skills list">Copy</button></div>
+<pre><span class="p">$</span> git clone https://github.com/binkljinokef/anthropics-skills
+<span class="p">$</span> cd anthropics-skills
+<span class="p">$</span> python -m anthropics_skills list</pre>
+      </div>
+    </div>
+    <aside class="filetree" aria-label="Example skill folder">
+      <div class="ft-head"><i></i><i></i><i></i> skills/ — folder layout</div>
+      <div class="ft-body">
+        <div class="ft-row"><span class="dir">code-review/</span></div>
+        <div class="ft-row"><span class="ind">├─</span><span class="file">SKILL.md</span></div>
+        <div class="ft-row"><span class="ind">├─</span><span>examples/</span></div>
+        <div class="ft-row"><span class="ind">└─</span><span>reference.md</span></div>
+        <div class="ft-row"><span class="dir">debugging/</span></div>
+        <div class="ft-row"><span class="ind">├─</span><span class="file">SKILL.md</span></div>
+        <div class="ft-row"><span class="ind">└─</span><span>scripts/</span></div>
+        <div class="ft-row"><span class="dir">docs/</span></div>
+        <div class="ft-row"><span class="ind">└─</span><span class="file">SKILL.md</span></div>
+        <div class="ft-row"><span class="dir">release/</span></div>
+        <div class="ft-row"><span class="ind">└─</span><span class="file">SKILL.md</span></div>
+      </div>
+      <div class="ft-meta"><span>name</span><span>description</span><span>when-to-use</span><span>composable</span></div>
+    </aside>
+  </section>
+
+  <section id="what">
+    <span class="shead">01 — What it does</span>
+    <h2>What it does</h2>
+    <p class="lead">A small spec, applied consistently. Each skill is a self-contained folder an agent can discover, read and follow.</p>
+    <div class="cards">
+      <div class="card c1"><span class="num">01</span><h3>Folder + SKILL.md</h3><p>Every skill is a folder with a SKILL.md at its root — the entry point an agent reads before anything else.</p></div>
+      <div class="card c2"><span class="num">02</span><h3>Front-matter</h3><p>Front-matter carries name, description and when-to-use so the harness can list and route skills without reading the body.</p></div>
+      <div class="card c3"><span class="num">03</span><h3>Composable</h3><p>Drop a skill folder into any agent harness. Nothing to compile, no runtime — the folder is the package.</p></div>
+      <div class="card c4"><span class="num">04</span><h3>Examples included</h3><p>Starter skills for code review, debugging, docs and release work show the shape and give you a base to copy.</p></div>
+    </div>
+  </section>
+
+  <section id="demo">
+    <span class="shead">02 — Interactive SKILL.md builder</span>
+    <h2>Write a valid SKILL.md</h2>
+    <p class="lead">Pick a template, edit the fields and watch the file build itself. The checks run on every keystroke: kebab-case name, a useful description, a when-to-use clause. Copy the result straight into your skill folder.</p>
+    <div class="builder">
+      <div class="panel">
+        <h3>Skill editor <span style="color:var(--muted)">live</span></h3>
+        <div class="field"><label for="tpl">Template</label>
+          <select id="tpl">
+            <option value="code-review">code-review</option>
+            <option value="debugging">debugging</option>
+            <option value="docs">docs</option>
+            <option value="release">release</option>
+          </select>
+        </div>
+        <div class="field"><label for="skName">name</label><input id="skName" type="text" value="code-review" spellcheck="false"></div>
+        <div class="field"><label for="skDesc">description</label><textarea id="skDesc" rows="3">Review a diff for correctness, risky patterns and missing tests.</textarea></div>
+        <div class="field"><label for="skWhen">when-to-use</label><textarea id="skWhen" rows="3">Use when the user asks for a review of a pull request or patch.</textarea></div>
+        <div class="checks" id="checks">
+          <div class="check ok" data-c="name"><span class="dot">✓</span><span>name is kebab-case</span></div>
+          <div class="check ok" data-c="desc"><span class="dot">✓</span><span>description is 20–160 characters</span></div>
+          <div class="check ok" data-c="when"><span class="dot">✓</span><span>when-to-use starts with "Use when"</span></div>
+        </div>
+      </div>
+      <div class="preview">
+        <div class="pbar"><span>skills/code-review/SKILL.md</span><button class="mini-btn" id="copySkill" type="button">Copy file</button></div>
+        <pre id="skillOut"></pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <span class="shead">03 — FAQ</span>
+    <h2>FAQ</h2>
+    <details open><summary>What is anthropics-skills?</summary><p>anthropics-skills is an Agent Skills collection that follows the SKILL.md specification. Every skill is a folder with a SKILL.md at its root, front-matter for name, description and when-to-use, and optional example and reference files.</p></details>
+    <details><summary>What belongs in a SKILL.md?</summary><p>YAML-style front-matter with name, description and when-to-use, followed by the instructions: when to use the skill, the steps to follow, and what the output should look like. Examples and reference files live alongside it in the same folder.</p></details>
+    <details><summary>How do I use a skill in my agent?</summary><p>Copy the folder into the harness's skills directory. Most harnesses list skills from front-matter and load the body only when the when-to-use condition matches.</p></details>
+    <details><summary>What example skills ship with it?</summary><p>Code review, debugging, docs and release are the starter examples. They double as templates — the builder above generates each one.</p></details>
+    <details><summary>Is there a free beta?</summary><p>Yes — the always-latest release and the free beta channel are shared through the Telegram community links below.</p></details>
+  </section>
+
+  <section id="community" style="border-top:0;padding:0;margin-top:48px">
+    <h2>Community</h2>
+    <p class="lead" style="margin:0 auto;max-width:60ch;color:var(--ink)">Share a skill you wrote, request a template, or grab the latest release and the free beta build.</p>
+    <div class="links">
+      <a class="btn btn-p" href="https://t.me/DHSpojia" target="_blank" rel="noopener noreferrer">Group DHSpojia</a>
+      <a class="btn" href="https://t.me/YYshentou" target="_blank" rel="noopener noreferrer">Channel YYshentou</a>
+      <a class="btn" href="https://t.me/yyexe" target="_blank" rel="noopener">Telegram @yyexe</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a href="https://binkljinokef.github.io/anthropics-skills/">binkljinokef.github.io/anthropics-skills</a> · MIT · Educational use only.
+</footer>
+<div class="toast" id="toast">Copied</div>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast');
+  function say(t){toast.textContent=t;toast.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){toast.classList.remove('show');},1600);}
+  function copy(v,label){
+    function fb(){var ta=document.createElement('textarea');ta.value=v;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);say(label||'Copied');}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(function(){say(label||'Copied');},fb);}else{fb();}
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(el){
+    el.addEventListener('click',function(){
+      copy(el.getAttribute('data-copy'),el.classList.contains('discord')?'Discord copied: yyexee':'Copied');
+    });
+  });
+
+  var TPL={
+    'code-review':{name:'code-review',desc:'Review a diff for correctness, risky patterns and missing tests.',when:'Use when the user asks for a review of a pull request or patch.',
+      steps:['Read the diff and the surrounding files touched by it.','List correctness bugs first, then risky patterns, then missing tests.','For each finding give file, line, why it matters and a suggested fix.','Say explicitly when no blocking issue was found.']},
+    'debugging':{name:'debugging',desc:'Reproduce a failing behaviour, isolate the cause and propose a minimal fix.',when:'Use when the user reports a bug, a failing test or an unexpected result.',
+      steps:['Reproduce the failure with the smallest command or test.','Read the relevant code paths before proposing anything.','State the root cause with the evidence that supports it.','Propose the smallest fix and a test that would catch a regression.']},
+    'docs':{name:'docs',desc:'Turn a change or feature into clear, example-led documentation.',when:'Use when the user asks for docs, a README update or a usage guide.',
+      steps:['Read the code or change being documented.','Write a short overview, a quick-start example and reference notes.','Keep headings consistent and add no claims the code does not support.','Flag anything you could not confirm from the source.']},
+    'release':{name:'release',desc:'Prepare release notes and a checklist from the changes since the last tag.',when:'Use when the user asks to cut, draft or announce a release.',
+      steps:['Collect commits and merged changes since the previous tag.','Group them into features, fixes and breaking changes.','Draft the release notes with links to the relevant changes.','Walk the release checklist and report anything missing.']}
+  };
+  var tpl=document.getElementById('tpl'),nameEl=document.getElementById('skName'),descEl=document.getElementById('skDesc'),whenEl=document.getElementById('skWhen'),out=document.getElementById('skillOut');
+  function applyTemplate(){
+    var t=TPL[tpl.value];
+    nameEl.value=t.name;descEl.value=t.desc;whenEl.value=t.when;
+    render();
+  }
+  function build(){
+    var name=nameEl.value.trim()||'untitled-skill';
+    var desc=descEl.value.trim();
+    var when=whenEl.value.trim();
+    var steps=(TPL[tpl.value]||TPL['code-review']).steps;
+    var lines=['---','name: '+name,'description: '+desc,'when-to-use: '+when,'---','','# '+name,'','## When to use','',when||'(add a when-to-use clause)','','## Steps',''];
+    steps.forEach(function(s,i){lines.push((i+1)+'. '+s);});
+    lines.push('','## Output','');
+    lines.push('A concise summary: what you checked, what you found, and what to do next.');
+    return lines.join('\n');
+  }
+  function validate(){
+    var name=nameEl.value.trim(),desc=descEl.value.trim(),when=whenEl.value.trim();
+    var ok={
+      name:/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name),
+      desc:desc.length>=20&&desc.length<=160,
+      when:/^use when\b/i.test(when)
+    };
+    document.querySelectorAll('.check').forEach(function(el){
+      var k=el.getAttribute('data-c');
+      el.classList.toggle('ok',ok[k]);
+      el.classList.toggle('bad',!ok[k]);
+      el.querySelector('.dot').textContent=ok[k]?'✓':'✕';
+    });
+  }
+  function render(){
+    out.textContent=build();
+    validate();
+  }
+  tpl.addEventListener('change',applyTemplate);
+  [nameEl,descEl,whenEl].forEach(function(el){el.addEventListener('input',render);});
+  document.getElementById('copySkill').addEventListener('click',function(){copy(build(),'SKILL.md copied');});
+  render();
+})();
+</script>
+</body>
+</html>
