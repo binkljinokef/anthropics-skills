@@ -1,0 +1,5 @@
+# Canonical: https://binkljinokef.github.io/anthropics-skills/
+User-agent: *
+Allow: /
+
+Sitemap: https://binkljinokef.github.io/anthropics-skills/sitemap.xml
